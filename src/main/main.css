@@ -1,0 +1,50 @@
+.main {
+  padding: 30px 20px;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+}
+
+.main__title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 25px;
+  color: #222;
+}
+
+.main__loading,
+.main__error {
+  text-align: center;
+  font-size: 1.2rem;
+  margin-top: 30px;
+}
+
+.main__error {
+  color: #ff6666;
+}
+
+.pagination {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.pagination button {
+  background: #333;
+  color: #ccc;
+  border: 1px solid #555;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background 0.2s;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: #444;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
