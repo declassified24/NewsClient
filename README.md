@@ -1,69 +1,132 @@
-# Getting Started with Create React App
+# News Client (Front-end)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Клиентская часть новостного сайта, разработанного в рамках курсового проекта по дисциплине
+**«Back-end разработка на Node.js» (4 курс, специальность ПОИТ)**.
 
-## Available Scripts
+Front-end реализован на **React** и предназначен для работы с REST API, предоставляемым back-end-приложением на **Strapi (Node.js)**.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Назначение проекта
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Клиентское приложение обеспечивает:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+* отображение списка новостей с пагинацией и фильтрацией;
+* просмотр детальной страницы новости;
+* аутентификацию пользователей (вход и регистрация);
+* отображение элементов интерфейса в зависимости от роли пользователя (RBAC);
+* работу с категориями, тегами и дополнительными полями новостей.
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Функциональность
 
-### `npm run build`
+### Реализовано на клиенте
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+* главная страница со списком новостей;
+* пагинация и сортировка по дате публикации;
+* фильтрация по категориям;
+* детальная страница новости;
+* отображение данных статьи: заголовок, дата публикации, категория, автор, контент, обложка, теги, значение `readingTime`;
+* формы входа и регистрации пользователей;
+* хранение JWT-токена и обработка ошибок авторизации;
+* условное отображение элементов интерфейса (например, кнопки удаления) в зависимости от роли пользователя (`editor`, `authenticated`).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Используемые технологии
 
-### `npm run eject`
+* React (Create React App);
+* JavaScript (ES6+);
+* HTML, CSS;
+* REST API;
+* JWT-аутентификация;
+* Git (ветки `main` и `dev`).
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Back-end проекта реализован отдельно с использованием **Strapi v4+ (Node.js)**.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Запуск проекта локально
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Установка зависимостей
 
-## Learn More
+```bash
+npm install
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Запуск в режиме разработки
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm start
+```
 
-### Code Splitting
+Приложение будет доступно по адресу:
+[http://localhost:3000](http://localhost:3000)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## Сборка проекта
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+npm run build
+```
 
-### Making a Progressive Web App
+Собранная версия приложения будет размещена в директории `build/`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## Переменные окружения
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Для подключения к API Strapi используется файл `.env`, который не добавляется в репозиторий:
 
-### Deployment
+```env
+REACT_APP_API_URL=http://localhost:1337/api
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+---
+
+## Структура проекта (кратко)
+
+* `src/` — исходный код приложения
+
+  * `pages/` — страницы приложения (главная, авторизация, профиль, детальная новость);
+  * `components/` — переиспользуемые компоненты интерфейса;
+  * `utils/` — вспомогательные функции;
+* `public/` — статические файлы;
+* `.gitignore` — исключения для системы контроля версий.
+
+---
+
+## Взаимодействие с back-end
+
+Клиентское приложение взаимодействует с REST API Strapi, которое поддерживает:
+
+* CRUD-операции с новостями;
+* работу с категориями;
+* фильтрацию, сортировку и пагинацию;
+* JWT-аутентификацию;
+* ролевую модель доступа (RBAC).
+
+---
+
+## Учебный контекст
+
+Проект выполнен в учебных целях и демонстрирует:
+
+* взаимодействие клиентского приложения с CMS Strapi;
+* реализацию SPA на React;
+* разграничение прав доступа на уровне пользовательского интерфейса;
+* работу с внешним REST API.
+
+---
+
+Если потребуется, могу:
+
+* адаптировать README под формат строгой отчётности;
+* привести формулировки в полное соответствие с ТЗ;
+* сократить или упростить описание под требования преподавателя.
+
 
 ### `npm run build` fails to minify
 
