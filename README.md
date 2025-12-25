@@ -119,15 +119,3 @@ REACT_APP_API_URL=http://localhost:1337/api
 * разграничение прав доступа на уровне пользовательского интерфейса;
 * работу с внешним REST API.
 
----
-
-Если потребуется, могу:
-
-* адаптировать README под формат строгой отчётности;
-* привести формулировки в полное соответствие с ТЗ;
-* сократить или упростить описание под требования преподавателя.
-
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
